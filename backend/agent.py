@@ -8,18 +8,23 @@ load_dotenv()
 
 # We will use gemini-1.5-pro or gemini-2.0-flash depending on environment
 # Fallback to standard names if not given
-model_name = os.getenv("GEMINI_MODEL", "gemini-2.5-flash") # Use flash for speed, or pro for thinking
+model_name = os.getenv("GEMINI_MODEL", "gemini-1.5-flash") # Use flash for speed, or pro for thinking
 
 # Initialize LLM
-try:
-    llm = ChatGoogleGenerativeAI(
-        model=model_name,
-        temperature=0.7,
-        google_api_key=os.getenv("GOOGLE_API_KEY")
-    )
-except Exception as e:
-    print(f"Warning: LLM Initialization failed (missing API key?). Continuing with mock. {e}")
+api_key = os.getenv("GOOGLE_API_KEY") or os.getenv("GEMINI_API_KEY")
+if not api_key:
+    print("Warning: GOOGLE_API_KEY not set in .env. Continuing with mock agent.")
     llm = None
+else:
+    try:
+        llm = ChatGoogleGenerativeAI(
+            model=model_name,
+            temperature=0.7,
+            google_api_key=api_key
+        )
+    except Exception as e:
+        print(f"Warning: LLM Initialization failed. Continuing with mock. {e}")
+        llm = None
 
 def generate_outreach_strategy(customer_data, churn_risk):
     """
