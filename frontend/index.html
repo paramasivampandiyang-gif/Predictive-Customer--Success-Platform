@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Predictive Customer Success</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="logo">
+                <div class="logo-icon"></div>
+                <h2>PredictiveCS</h2>
+            </div>
+            <nav id="sidebar-nav">
+                <a href="#" class="nav-item active" data-target="view-dashboard" data-title="Dashboard">Dashboard</a>
+                <a href="#" class="nav-item" data-target="view-customers" data-title="Customers">Customers</a>
+                <a href="#" class="nav-item" data-target="view-campaigns" data-title="Campaigns">Campaigns</a>
+                <a href="#" class="nav-item" data-target="view-settings" data-title="Settings">Settings</a>
+            </nav>
+            <div class="upload-section" id="drop-zone">
+                <p>Drag & Drop CSV</p>
+                <span>or click to upload</span>
+                <input type="file" id="file-input" accept=".csv" hidden>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <header>
+                <h1 id="page-title">Dashboard</h1>
+                <div class="user-profile">
+                    <img src="https://i.pravatar.cc/150?img=68" alt="Profile" class="avatar">
+                </div>
+            </header>
+
+            <div id="view-dashboard" class="view-section active-view">
+            <!-- Stats Row -->
+            <section class="stats-grid">
+                <div class="stat-card">
+                    <h3>Total Customers</h3>
+                    <p class="stat-value" id="stat-total">0</p>
+                </div>
+                <div class="stat-card danger">
+                    <h3>At Risk Customers</h3>
+                    <p class="stat-value" id="stat-risk">0</p>
+                </div>
+                <div class="stat-card warning">
+                    <h3>Avg Risk Score</h3>
+                    <p class="stat-value" id="stat-avg-risk">0%</p>
+                </div>
+            </section>
+
+            <!-- Data Table -->
+            <section class="table-section">
+                <div class="table-header">
+                    <h2>Customer Risk Analysis</h2>
+                </div>
+                <div class="table-container">
+                    <table id="customers-table">
+                        <thead>
+                            <tr>
+                                <th>Customer ID</th>
+                                <th>Name</th>
+                                <th>Login Days</th>
+                                <th>Session (m)</th>
+                                <th>Adoption</th>
+                                <th>Risk Score</th>
+                                <th>Status</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <!-- Populated via JS -->
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+            </div>
+
+            <div id="view-customers" class="view-section" style="display: none;">
+                <section class="table-section">
+                    <h2>Customers Hub</h2>
+                    <p style="color: var(--text-muted); margin-top: 8px;">Detailed customer CRM view will be built here.</p>
+                </section>
+            </div>
+
+            <div id="view-campaigns" class="view-section" style="display: none;">
+                <section class="table-section">
+                    <h2>Active Campaigns</h2>
+                    <p style="color: var(--text-muted); margin-top: 8px;">Automated outreach history and metrics.</p>
+                </section>
+            </div>
+
+            <div id="view-settings" class="view-section" style="display: none;">
+                <section class="table-section">
+                    <h2>Platform Settings</h2>
+                    <p style="color: var(--text-muted); margin-top: 8px;">Configure Gemini API keys and database integrations here.</p>
+                </section>
+            </div>
+        </main>
+    </div>
+
+    <!-- Modal for Agent Outreach -->
+    <div class="modal" id="outreach-modal">
+        <div class="modal-content glass">
+            <span class="close-btn" id="close-modal">&times;</span>
+            <h2>Agent Outreach Recommended</h2>
+            
+            <div class="loader" id="agent-loader" style="display: none;">
+                <div class="spinner"></div>
+                <p>AI Agent is analyzing customer behavior...</p>
+            </div>
+
+            <div id="agent-results" style="display: none;">
+                <div class="strategy-box">
+                    <h4>Recommended Strategy: <span id="strategy-action"></span></h4>
+                    <p id="strategy-desc"></p>
+                </div>
+                
+                <div class="email-draft">
+                    <label>Subject</label>
+                    <input type="text" id="email-subject" readonly>
+                    <label>Message Body</label>
+                    <textarea id="email-body" rows="8" readonly></textarea>
+                </div>
+                
+                <button class="primary-btn" id="send-outreach-btn">Approve & Send</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
